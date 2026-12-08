@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bespoke Touring Club - Customized travel routes for every province across China, featuring our 6 most requested destinations.">
+  <meta name="keywords" content="Bespoke Touring Club, China travel, Beijing, Shanghai, Sichuan, Shaanxi, Xinjiang, Guangxi">
+  <title>Bespoke Touring Club | Tailored Journeys Across All of China</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+</head>
+<body onLoad="calculateTripBudget()">
+  <header class="site-header">
+    <div class="page-container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-badge">BTC</span>
+        <span>Bespoke Touring Club</span>
+      </a>
+
+      <button type="button" id="mobileMenuBtn" class="menu-toggle-btn" aria-expanded="false" aria-controls="primaryNavMenu" onClick="toggleMobileMenu()">
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primaryNavMenu" class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link active-page">Home</a></li>
+          <li class="nav-item">
+            <a href="pages/destinations.html" class="nav-link">Popular Provinces &#9662;</a>
+            <ul class="dropdown-menu">
+              <li><a href="pages/destinations.html#beijing" class="dropdown-link">Beijing</a></li>
+              <li><a href="pages/destinations.html#shanghai" class="dropdown-link">Shanghai</a></li>
+              <li><a href="pages/destinations.html#sichuan" class="dropdown-link">Sichuan</a></li>
+              <li><a href="pages/destinations.html#shaanxi" class="dropdown-link">Shaanxi</a></li>
+              <li><a href="pages/destinations.html#xinjiang" class="dropdown-link">Xinjiang</a></li>
+              <li><a href="pages/destinations.html#guangxi" class="dropdown-link">Guangxi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="pages/itineraries.html" class="nav-link">Itineraries &amp; Gallery</a></li>
+          <li class="nav-item"><a href="pages/join.html" class="nav-link">Join Club</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-banner" style="background-image: url('images/hero.jpg');">
+    <div class="page-container">
+      <div class="hero-content">
+        <h1 class="hero-title">Bespoke Travel Planning Across Every Province in China</h1>
+        <p class="hero-subtitle">
+          Welcome to Bespoke Touring Club! Our community designs customized routes for all provinces
+          and regions across China. On our main pages we showcase the six destinations our members ask
+          about most—join for free to unlock a custom guide for any province.
+        </p>
+        <a href="pages/destinations.html" class="btn-primary">Explore Top 6 Provinces</a>
+        <a href="pages/join.html" class="btn-secondary">Customize Any Province</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="content-section">
+      <div class="page-container">
+        <h2 class="section-heading">Most Requested Club Destinations</h2>
+        <p class="section-intro">
+          While we tailor trips to every Chinese province, these destinations are our members' top picks.
+          Preview three highlights below with attraction ticket info and local food indexes.
+        </p>
+
+        <div class="flex-card-row">
+          <article class="tour-card">
+            <div class="card-image-wrap">
+              <span class="card-tag">Beijing</span>
+              <span class="ticket-badge">Tickets: &yen;40&ndash;60 / Free Areas</span>
+              <img src="images/home1.jpg" alt="Mutianyu Great Wall winding across green mountains in Beijing">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Beijing: Imperial Heritage &amp; Great Wall</h3>
+              <p class="card-text">
+                Walk the Forbidden City (&yen;60) and Mutianyu Great Wall (&yen;40), or explore historic Hutong
+                alleys and Tiananmen Square for free.
+              </p>
+              <div class="food-index-box">
+                <strong>Food Index:</strong> Peking Roast Duck, Zhajiangmian Noodles, Candied Hawthorn
+              </div>
+              <div class="card-meta">
+                <span>Best: Apr&ndash;May, Sep&ndash;Oct</span>
+                <a href="pages/destinations.html#beijing">View Details &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <div class="card-image-wrap">
+              <span class="card-tag">Sichuan</span>
+              <span class="ticket-badge">Tickets: &yen;55&ndash;280</span>
+              <img src="images/home2.jpg" alt="Turquoise alpine lakes and forested peaks in Jiuzhaigou, Sichuan">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Sichuan: Jiuzhaigou &amp; Giant Pandas</h3>
+              <p class="card-text">
+                Discover crystal-clear alpine lakes in Jiuzhaigou (&yen;190 + &yen;90 park bus) and visit
+                the Chengdu Panda Base (&yen;55).
+              </p>
+              <div class="food-index-box">
+                <strong>Food Index:</strong> Chengdu Spicy Hotpot, Mapo Tofu, Dan Dan Noodles
+              </div>
+              <div class="card-meta">
+                <span>Best: Sep&ndash;Nov</span>
+                <a href="pages/destinations.html#sichuan">View Details &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <div class="card-image-wrap">
+              <span class="card-tag">Shanghai</span>
+              <span class="ticket-badge">The Bund: Free / Parks: &yen;40</span>
+              <img src="images/home3.jpg" alt="Evening skyline of Lujiazui seen from The Bund in Shanghai">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Shanghai: The Bund &amp; Classic Gardens</h3>
+              <p class="card-text">
+                Enjoy free evening skyline walks along The Bund and Nanjing Road, or step inside classical
+                Yu Garden (&yen;40) for Ming-era architecture.
+              </p>
+              <div class="food-index-box">
+                <strong>Food Index:</strong> Xiaolongbao Soup Dumplings, Shengjianbao, Scallion Noodles
+              </div>
+              <div class="card-meta">
+                <span>Best: Mar&ndash;May, Oct&ndash;Nov</span>
+                <a href="pages/destinations.html#shanghai">View Details &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="page-container">
+        <div class="interactive-panel">
+          <h2 class="section-heading">Interactive Trip Budget Estimator</h2>
+          <p class="section-intro">
+            Estimate your travel budget using our six most popular routes or a general China benchmark.
+            Toggle paid attraction tickets on or off to compare costs.
+          </p>
+
+          <form name="budgetForm" onInput="calculateTripBudget()" onSubmit="return false;">
+            <div class="flex-two-col">
+              <div class="flex-col-half">
+                <div class="form-group">
+                  <label for="calcDestination" class="form-label">Select Province / City</label>
+                  <select id="calcDestination" class="form-control" onChange="calculateTripBudget()">
+                    <option value="beijing">Beijing (HK$ 720/day base)</option>
+                    <option value="shanghai">Shanghai (HK$ 780/day base)</option>
+                    <option value="sichuan">Sichuan (HK$ 660/day base)</option>
+                    <option value="shaanxi">Shaanxi (HK$ 600/day base)</option>
+                    <option value="xinjiang">Xinjiang (HK$ 850/day base)</option>
+                    <option value="guangxi">Guangxi (HK$ 560/day base)</option>
+                    <option value="other">Other Chinese Province (HK$ 650/day avg)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="calcDays" class="form-label">Trip Duration (1 &ndash; 14 Days)</label>
+                  <input type="number" id="calcDays" class="form-control" value="4" min="1" max="14">
+                </div>
+
+                <div class="form-group">
+                  <label for="calcTravelers" class="form-label">Number of Travelers (1 &ndash; 20)</label>
+                  <input type="number" id="calcTravelers" class="form-control" value="3" min="1" max="20">
+                </div>
+
+                <div class="form-group">
+                  <label for="calcTier" class="form-label">Accommodation Comfort Tier</label>
+                  <select id="calcTier" class="form-control" onChange="calculateTripBudget()">
+                    <option value="budget">Backpacker Hostel &amp; Metro (1.0x)</option>
+                    <option value="standard" selected="selected">Club Standard Hotel (1.35x)</option>
+                    <option value="comfort">Boutique Stay &amp; Local Guide (1.75x)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>
+                    <input type="checkbox" id="calcIncludeTickets" checked="checked" onChange="calculateTripBudget()">
+                    <strong>Include Paid Attraction Tickets</strong> (uncheck for free-entry route)
+                  </label>
+                </div>
+
+                <button type="button" id="calculateBudgetBtn" class="btn-primary" onClick="calculateTripBudget()">Recalculate</button>
+              </div>
+
+              <div class="flex-col-half output-box">
+                <h3 class="card-title">Estimated Total Budget</h3>
+                <output id="budgetOutputAmount" name="budgetTotal" for="calcDestination calcDays calcTravelers calcTier calcIncludeTickets" class="output-price">HK$ 11,016</output>
+                <p id="budgetBreakdownText">Calculating your trip estimate...</p>
+                <p class="card-text">
+                  Want a bespoke itinerary for these provinces—or any other province in China?
+                  Join our club for free to generate your custom guide!
+                </p>
+                <a href="pages/join.html" class="btn-primary">Join &amp; Generate Guide</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container">
+      <div class="footer-flex">
+        <div class="footer-col-wide">
+          <h3 class="footer-heading">Bespoke Touring Club</h3>
+          <p>
+            Founded in 2021, Bespoke Touring Club brings together Hong Kong's travel lovers to plan
+            safe, budget-friendly, and unforgettable cultural journeys across every province in China.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Club Pages</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/destinations.html">Popular Provinces</a></li>
+            <li><a href="pages/itineraries.html">Itineraries &amp; Gallery</a></li>
+            <li><a href="pages/join.html">Join Club</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Trusted Travel Portals</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.discoverhongkong.com/eng/index.html" target="_blank" rel="noopener noreferrer">Hong Kong Tourism Board</a></li>
+            <li><a href="https://www.trip.com/travel-guide/destination/china-110000/" target="_blank" rel="noopener noreferrer">Trip.com China Guide</a></li>
+            <li><a href="https://www.chinahighlights.com/travelguide/" target="_blank" rel="noopener noreferrer">China Highlights Guide</a></li>
+            <li><a href="https://www.dili360.com/" target="_blank" rel="noopener noreferrer">Chinese National Geography</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Bespoke Touring Club | ITE3006 Web Essentials Assignment
+      </div>
+    </div>
+  </footer>
+
+  <script type="text/javascript" src="js/main.js"></script>
+</body>
+</html>

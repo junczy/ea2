@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Bespoke Touring Club and generate your customized travel guide for any Chinese province.">
+  <title>Join the Club | Bespoke Touring Club</title>
+  <link rel="stylesheet" type="text/css" href="../css/style.css">
+</head>
+<body onLoad="syncBudgetValue('range'); toggleGroupFields();">
+  <header class="site-header">
+    <div class="page-container header-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-badge">BTC</span>
+        <span>Bespoke Touring Club</span>
+      </a>
+
+      <button type="button" id="mobileMenuBtn" class="menu-toggle-btn" aria-expanded="false" aria-controls="primaryNavMenu" onClick="toggleMobileMenu()">
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primaryNavMenu" class="nav-menu">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item">
+            <a href="destinations.html" class="nav-link">Popular Provinces &#9662;</a>
+            <ul class="dropdown-menu">
+              <li><a href="destinations.html#beijing" class="dropdown-link">Beijing</a></li>
+              <li><a href="destinations.html#shanghai" class="dropdown-link">Shanghai</a></li>
+              <li><a href="destinations.html#sichuan" class="dropdown-link">Sichuan</a></li>
+              <li><a href="destinations.html#shaanxi" class="dropdown-link">Shaanxi</a></li>
+              <li><a href="destinations.html#xinjiang" class="dropdown-link">Xinjiang</a></li>
+              <li><a href="destinations.html#guangxi" class="dropdown-link">Guangxi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="itineraries.html" class="nav-link">Itineraries &amp; Gallery</a></li>
+          <li class="nav-item"><a href="join.html" class="nav-link active-page">Join Club</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="page-container">
+      <h1>Join Bespoke Touring Club</h1>
+      <p>Complete the form below to become a member and unlock your customized travel guide for any province in China.</p>
+    </div>
+  </section>
+
+  <main class="content-section">
+    <div class="page-container">
+      <div class="interactive-panel" style="max-width: 860px; margin: 0 auto;">
+        <h2 class="section-heading">Club Membership &amp; Bespoke Guide Form</h2>
+        <p class="section-intro">Fields marked with * are required.</p>
+
+        <form name="membershipForm" id="membershipForm" onSubmit="return validateMembershipForm()" onReset="resetMembershipForm()">
+          <!-- Fieldset 1: Personal Details -->
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Personal Details</legend>
+
+            <div class="flex-two-col">
+              <div class="flex-col-half form-group">
+                <label for="memberName" class="form-label">Full Name (Capital First Letter) *</label>
+                <input type="text" id="memberName" name="memberName" class="form-control" placeholder="e.g. Chris Wong" required="required" pattern="^[A-Z][a-zA-Z\s]{1,39}$" title="Start with a capital letter (min 2 characters)">
+                <div id="errorName" class="field-error-msg"></div>
+              </div>
+
+              <div class="flex-col-half form-group">
+                <label for="memberEmail" class="form-label">Email Address *</label>
+                <input type="email" id="memberEmail" name="memberEmail" class="form-control" placeholder="e.g. chris.wong@example.com" required="required">
+                <div id="errorEmail" class="field-error-msg"></div>
+              </div>
+            </div>
+
+            <div class="flex-two-col">
+              <div class="flex-col-half form-group">
+                <label for="memberPhone" class="form-label">Contact Phone (8 digits) *</label>
+                <input type="tel" id="memberPhone" name="memberPhone" class="form-control" placeholder="e.g. 91234567" pattern="[0-9]{8}" maxlength="8" title="8-digit Hong Kong phone number" required="required">
+                <div id="errorPhone" class="field-error-msg"></div>
+              </div>
+
+              <div class="flex-col-half form-group">
+                <span class="form-label">Accommodation Preference *</span>
+                <div class="option-group">
+                  <label class="option-item"><input type="radio" name="accommodation" value="Backpacker Hostel"> Backpacker Hostel</label>
+                  <label class="option-item"><input type="radio" name="accommodation" value="Standard Club Hotel" checked="checked"> Standard Hotel</label>
+                  <label class="option-item"><input type="radio" name="accommodation" value="Boutique Stay"> Boutique Stay</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Fieldset 2: Schedule, Solo/Group Mode, Budget & Multi-Select Provinces -->
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Schedule, Group Size &amp; Target Provinces</legend>
+
+            <div class="flex-two-col">
+              <div class="flex-col-half form-group">
+                <label for="departureDate" class="form-label">Preferred Departure Date *</label>
+                <input type="date" id="departureDate" name="departureDate" class="form-control" required="required">
+                <div id="errorDate" class="field-error-msg"></div>
+              </div>
+
+              <div class="flex-col-half form-group">
+                <label for="tripDays" class="form-label">Trip Duration (1 &ndash; 30 Days) *</label>
+                <input type="number" id="tripDays" name="tripDays" class="form-control" value="5" min="1" max="30" required="required">
+                <div id="errorDays" class="field-error-msg"></div>
+              </div>
+            </div>
+
+            <!-- Solo vs. Group Travel Mode -->
+            <div class="form-group">
+              <span class="form-label">Travel Mode *</span>
+              <div class="option-group">
+                <label class="option-item"><input type="radio" name="travelMode" value="Solo" checked="checked" onChange="toggleGroupFields()"> Solo Traveler</label>
+                <label class="option-item"><input type="radio" name="travelMode" value="Group" onChange="toggleGroupFields()"> Group Travel (2+ People)</label>
+              </div>
+            </div>
+
+            <!-- Extra Group Fields (shown only when Group Travel is selected) -->
+            <div id="groupDetailsBox" class="group-details-box">
+              <div class="flex-two-col">
+                <div class="flex-col-half form-group" style="margin-bottom: 0;">
+                  <label for="groupSize" class="form-label">Number of Travelers (2 &ndash; 30) *</label>
+                  <input type="number" id="groupSize" name="groupSize" class="form-control" value="4" min="2" max="30">
+                </div>
+                <div class="flex-col-half form-group" style="margin-bottom: 0;">
+                  <label for="perPersonBudget" class="form-label">Budget per Person (HK$) *</label>
+                  <input type="number" id="perPersonBudget" name="perPersonBudget" class="form-control" value="4500" min="800" max="50000">
+                </div>
+              </div>
+              <div id="errorGroup" class="field-error-msg"></div>
+            </div>
+
+            <!-- Solo Budget Slider (shown when Solo Traveler is selected) -->
+            <div id="soloBudgetGroup" class="form-group">
+              <label for="memberBudget" class="form-label">
+                Estimated Budget (HK$): <output id="budgetRangeOutput" for="budgetRange memberBudget">HK$ 5,000</output>
+              </label>
+              <input type="range" id="budgetRange" min="1500" max="25000" step="500" value="5000" onInput="syncBudgetValue('range')" style="width: 100%; margin-bottom: 8px;">
+              <input type="number" id="memberBudget" name="memberBudget" class="form-control" value="5000" min="1000" max="50000" onInput="syncBudgetValue('number')" required="required" style="max-width: 240px;">
+            </div>
+
+            <!-- 6 Popular Provinces in ONE compact row -->
+            <div class="form-group">
+              <span class="form-label">Select Interested Provinces (Multi-select, at least one required) *</span>
+              <p style="margin: 0 0 8px 0; font-size: 0.88rem; color: #5F8D6B; font-weight: bold;">Popular Top 6:</p>
+              <div class="popular-six-row">
+                <label class="option-item"><input type="checkbox" name="provinces" value="Beijing"> Beijing</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Shanghai"> Shanghai</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Sichuan"> Sichuan</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Shaanxi"> Shaanxi</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Xinjiang"> Xinjiang</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Guangxi"> Guangxi</label>
+              </div>
+            </div>
+
+            <!-- All Other Chinese Provinces in a clean multi-select checkbox grid -->
+            <div class="form-group">
+              <p style="margin: 0 0 8px 0; font-size: 0.88rem; color: #244230; font-weight: bold;">All Other Provinces &amp; Regions Across China (Multi-select):</p>
+              <div class="all-provinces-box">
+                <label class="option-item"><input type="checkbox" name="provinces" value="Anhui"> Anhui</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Chongqing"> Chongqing</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Fujian"> Fujian</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Gansu"> Gansu</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Guangdong"> Guangdong</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Guizhou"> Guizhou</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Hainan"> Hainan</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Hebei"> Hebei</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Heilongjiang"> Heilongjiang</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Henan"> Henan</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Hubei"> Hubei</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Hunan"> Hunan</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Inner Mongolia"> Inner Mongolia</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Jiangsu"> Jiangsu</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Jiangxi"> Jiangxi</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Jilin"> Jilin</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Liaoning"> Liaoning</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Ningxia"> Ningxia</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Qinghai"> Qinghai</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Shandong"> Shandong</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Shanxi"> Shanxi</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Tianjin"> Tianjin</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Tibet"> Tibet</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Yunnan"> Yunnan</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Zhejiang"> Zhejiang</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Hong Kong"> Hong Kong</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Macau"> Macau</label>
+                <label class="option-item"><input type="checkbox" name="provinces" value="Taiwan"> Taiwan</label>
+              </div>
+              <div id="errorProvinces" class="field-error-msg"></div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Travel Preferences (Select at least one) *</span>
+              <div class="option-group">
+                <label class="option-item"><input type="checkbox" name="interests" value="Food"> Local Food</label>
+                <label class="option-item"><input type="checkbox" name="interests" value="Nature"> Nature &amp; Scenery</label>
+                <label class="option-item"><input type="checkbox" name="interests" value="History"> History &amp; Heritage</label>
+                <label class="option-item"><input type="checkbox" name="interests" value="Culture"> Local Culture</label>
+                <label class="option-item"><input type="checkbox" id="otherInterestCheck" name="interests" value="Other" onChange="toggleOtherInterest()"> Other</label>
+              </div>
+              <div id="otherInterestWrap" style="display: none; margin-top: 8px;">
+                <input type="text" id="otherInterestText" class="form-control" placeholder="Please specify your other travel preference (e.g. Photography, Cycling)..." style="max-width: 420px;">
+              </div>
+              <div id="errorInterests" class="field-error-msg"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="memberNotes" class="form-label">Dietary Needs or Special Requests (Optional)</label>
+              <textarea id="memberNotes" name="memberNotes" class="form-control" rows="3" placeholder="Let us know if you have dietary needs, photography goals, or pace preferences..."></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label class="option-item">
+              <input type="checkbox" id="agreeTerms" required="required">
+              I agree to follow Bespoke Touring Club guidelines and group conduct. *
+            </label>
+            <div id="errorTerms" class="field-error-msg"></div>
+          </div>
+
+          <button type="submit" class="btn-primary">Submit &amp; Generate My Guide</button>
+          <button type="reset" class="btn-secondary">Clear Form</button>
+        </form>
+
+        <div id="registrationSummary" class="form-success-card" aria-live="polite">
+          <h3 style="color: #244230; margin-top: 0;">Membership Confirmed &amp; Bespoke Guide Ready!</h3>
+          <p>Thank you for joining Bespoke Touring Club. Here is your customized route overview:</p>
+          <ul id="summaryDetailsList" style="padding-left: 20px; line-height: 1.8;"></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container">
+      <div class="footer-flex">
+        <div class="footer-col-wide">
+          <h3 class="footer-heading">Bespoke Touring Club</h3>
+          <p>
+            Founded in 2021, Bespoke Touring Club brings together Hong Kong's travel lovers to plan
+            safe, budget-friendly, and unforgettable cultural journeys across every province in China.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Club Pages</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="destinations.html">Popular Provinces</a></li>
+            <li><a href="itineraries.html">Itineraries &amp; Gallery</a></li>
+            <li><a href="join.html">Join Club</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Trusted Travel Portals</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.discoverhongkong.com/eng/index.html" target="_blank" rel="noopener noreferrer">Hong Kong Tourism Board</a></li>
+            <li><a href="https://www.trip.com/travel-guide/destination/china-110000/" target="_blank" rel="noopener noreferrer">Trip.com China Guide</a></li>
+            <li><a href="https://www.chinahighlights.com/travelguide/" target="_blank" rel="noopener noreferrer">China Highlights Guide</a></li>
+            <li><a href="https://www.dili360.com/" target="_blank" rel="noopener noreferrer">Chinese National Geography</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Bespoke Touring Club | ITE3006 Web Essentials Assignment</div>
+    </div>
+  </footer>
+
+  <script type="text/javascript" src="../js/main.js"></script>
+</body>
+</html>
